@@ -1,0 +1,36 @@
+{
+  "project_id": "AuthMe-ConfigMe",
+  "bug_id": "AuthMe-ConfigMe-aa91a6b315ec",
+  "buggy_commit": "7449db4901c1464177fc2835ad543abb51a0b7ad",
+  "fixed_commit": "aa91a6b315ec1ca94780459cc9d697218aea24cb",
+  "files": [
+    {
+      "path": "src/main/java/ch/jalu/configme/configurationdata/CommentsConfiguration.java",
+      "hunks": [
+        {
+          "old_start": 41,
+          "old_lines": 7,
+          "new_start": 41,
+          "new_lines": 11
+        }
+      ]
+    },
+    {
+      "path": "src/test/java/ch/jalu/configme/configurationdata/CommentsConfigurationTest.java",
+      "hunks": [
+        {
+          "old_start": 11,
+          "old_lines": 12,
+          "new_start": 11,
+          "new_lines": 29
+        },
+        {
+          "old_start": 25,
+          "old_lines": 9,
+          "new_start": 42,
+          "new_lines": 11
+        }
+      ]
+    }
+  ]
+}

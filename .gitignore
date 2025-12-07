@@ -1,0 +1,10 @@
+# APR run artifacts and temporary outputs
+apr_runs/
+
+# Virtual environments
+venv/
+.venv/
+
+# Java build outputs
+target/
+

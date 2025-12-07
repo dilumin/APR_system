@@ -1,0 +1,54 @@
+{
+  "project_id": "AuthMe-ConfigMe",
+  "bug_id": "AuthMe-ConfigMe-7bf10c513479",
+  "buggy_commit": "cab40d1c3c13c43455226d0324de62b288dab544",
+  "fixed_commit": "7bf10c51347958ead6d2d8d11e6077dbc35c980e",
+  "files": [
+    {
+      "path": "src/main/java/ch/jalu/configme/configurationdata/PropertyListBuilder.java",
+      "hunks": [
+        {
+          "old_start": 11,
+          "old_lines": 7,
+          "new_start": 11,
+          "new_lines": 7
+        },
+        {
+          "old_start": 24,
+          "old_lines": 7,
+          "new_start": 24,
+          "new_lines": 7
+        },
+        {
+          "old_start": 32,
+          "old_lines": 17,
+          "new_start": 32,
+          "new_lines": 16
+        },
+        {
+          "old_start": 54,
+          "old_lines": 9,
+          "new_start": 53,
+          "new_lines": 36
+        }
+      ]
+    },
+    {
+      "path": "src/test/java/ch/jalu/configme/configurationdata/PropertyListBuilderTest.java",
+      "hunks": [
+        {
+          "old_start": 4,
+          "old_lines": 10,
+          "new_start": 4,
+          "new_lines": 13
+        },
+        {
+          "old_start": 102,
+          "old_lines": 6,
+          "new_start": 105,
+          "new_lines": 54
+        }
+      ]
+    }
+  ]
+}

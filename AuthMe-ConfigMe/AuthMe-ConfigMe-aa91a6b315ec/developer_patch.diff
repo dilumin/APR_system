@@ -1,0 +1,64 @@
+diff --git a/src/main/java/ch/jalu/configme/configurationdata/CommentsConfiguration.java b/src/main/java/ch/jalu/configme/configurationdata/CommentsConfiguration.java
+index 225e0c4..0f050ce 100644
+--- a/src/main/java/ch/jalu/configme/configurationdata/CommentsConfiguration.java
++++ b/src/main/java/ch/jalu/configme/configurationdata/CommentsConfiguration.java
+@@ -41,7 +41,11 @@ public class CommentsConfiguration {
+      * @param commentLines the comment lines to set for the path
+      */
+     public void setComment(@NotNull String path, @NotNull String... commentLines) {
+-        comments.put(path, Collections.unmodifiableList(Arrays.asList(commentLines)));
++        List<String> replaced = comments.put(path, Collections.unmodifiableList(Arrays.asList(commentLines)));
++        
++        if (replaced != null) {
++            throw new IllegalStateException("Comment lines already exists for the path '" + path + "'");
++        }
+     }
+ 
+     /**
+diff --git a/src/test/java/ch/jalu/configme/configurationdata/CommentsConfigurationTest.java b/src/test/java/ch/jalu/configme/configurationdata/CommentsConfigurationTest.java
+index c3c30b3..7afed0a 100644
+--- a/src/test/java/ch/jalu/configme/configurationdata/CommentsConfigurationTest.java
++++ b/src/test/java/ch/jalu/configme/configurationdata/CommentsConfigurationTest.java
+@@ -11,12 +11,29 @@ import static org.hamcrest.MatcherAssert.assertThat;
+ import static org.hamcrest.Matchers.contains;
+ import static org.hamcrest.Matchers.containsInAnyOrder;
+ import static org.hamcrest.Matchers.equalTo;
++import static org.junit.jupiter.api.Assertions.assertThrows;
+ 
+ /**
+  * Test for {@link CommentsConfiguration}.
+  */
+ class CommentsConfigurationTest {
+ 
++    @Test
++    void shouldThrowForExistingPath() {
++        // given
++        final String path = "config.me"; 
++        CommentsConfiguration conf = new CommentsConfiguration();
++        conf.setComment(path, "Old", "Comments", "1", "2", "3");
++        
++        // when
++        IllegalStateException ex = assertThrows(IllegalStateException.class, () -> conf.setComment(path, "New Comment"));
++
++        // then
++        assertThat(ex.getMessage(), equalTo("Comment lines already exists for the path 'config.me'"));
++        assertThat(conf.getAllComments().keySet(), contains(path));
++        assertThat(conf.getAllComments().get(path), contains("New Comment"));
++    }
++
+     @Test
+     void shouldOverrideExistingComment() {
+         // given
+@@ -25,9 +42,11 @@ class CommentsConfigurationTest {
+         conf.setComment("other.path", "Some other", "path I am", "adding");
+ 
+         // when
+-        conf.setComment("com.acme", "Acme new comment", "1, 2, 3");
++        IllegalStateException ex = assertThrows(IllegalStateException.class, ()-> conf.setComment("com.acme", "Acme new comment", "1, 2, 3"));
+ 
+         // then
++        assertThat(ex.getMessage(), equalTo("Comment lines already exists for the path 'com.acme'"));
++
+         Map<String, List<String>> allComments = conf.getAllComments();
+         assertThat(allComments.keySet(), containsInAnyOrder("com.acme", "other.path"));
+         assertThat(allComments.get("com.acme"), contains("Acme new comment", "1, 2, 3"));
